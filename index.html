@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Classic Blade | Barbershop</title>
+  <!-- Hides the browser tab favicon -->
+  <link rel="icon" href="data:," />
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #121212;
+      color: #f4f4f4;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation */
+    header {
+      background-color: #1a1a1a;
+      border-bottom: 2px solid #c59d5f;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #c59d5f;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a:hover {
+      color: #c59d5f;
+      transition: color 0.3s;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 80vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=80')
+        center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #ddd;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      background-color: #c59d5f;
+      color: #121212;
+      padding: 0.85rem 2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #d8b272;
+    }
+
+    /* General Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #c59d5f;
+      margin-bottom: 2.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background-color: #1e1e1e;
+      padding: 1.75rem;
+      border-radius: 6px;
+      border: 1px solid #2e2e2e;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.5rem;
+    }
+
+    .service-header h3 {
+      font-size: 1.25rem;
+    }
+
+    .price {
+      color: #c59d5f;
+      font-weight: bold;
+      font-size: 1.15rem;
+    }
+
+    /* Hours & Location */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      background-color: #1e1e1e;
+      padding: 2.5rem;
+      border-radius: 6px;
+      border: 1px solid #2e2e2e;
+    }
+
+    .info-box h3 {
+      color: #c59d5f;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .info-box p {
+      margin-bottom: 0.5rem;
+      color: #ccc;
+    }
+
+    /* Booking Form */
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #1e1e1e;
+      padding: 2rem;
+      border-radius: 6px;
+      border: 1px solid #2e2e2e;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.35rem;
+      background-color: #121212;
+      border: 1px solid #333;
+      color: #f4f4f4;
+      border-radius: 4px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #c59d5f;
+    }
+
+    #form-message {
+      text-align: center;
+      color: #c59d5f;
+      font-weight: bold;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: #1a1a1a;
+      color: #888;
+      font-size: 0.9rem;
+      border-top: 1px solid #2e2e2e;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .nav-container {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">The Classic Blade</div>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#hours">Hours &amp; Location</a></li>
+          <li><a href="#book">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>Sharp Cuts. Classic Style.</h1>
+    <p>Precision haircuts, clean fades, and traditional straight-razor shaves in the heart of town.</p>
+    <a href="#book" class="btn">Book an Appointment</a>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-header">
+          <h3>Classic Haircut</h3>
+          <span class="price">$35</span>
+        </div>
+        <p>Consultation, precision cut, hot lather neck shave, and styling.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-header">
+          <h3>Skin Fade</h3>
+          <span class="price">$40</span>
+        </div>
+        <p>Seamless blend from skin to length with sharp line-up.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-header">
+          <h3>Beard Trim &amp; Shape</h3>
+          <span class="price">$25</span>
+        </div>
+        <p>Full beard sculpting, straight-razor cheek and neck line-up, and beard oil.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-header">
+          <h3>Hot Towel Shave</h3>
+          <span class="price">$35</span>
+        </div>
+        <p>Relaxing hot towels, rich lather, straight-razor shave, and soothing balm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours & Location Section -->
+  <section id="hours">
+    <h2 class="section-title">Hours &amp; Location</h2>
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Shop Hours</h3>
+        <p><strong>Monday – Friday:</strong> 9:00 AM – 7:00 PM</p>
+        <p><strong>Saturday:</strong> 9:00 AM – 5:00 PM</p>
+        <p><strong>Sunday:</strong> Closed</p>
+      </div>
+      <div class="info-box">
+        <h3>Visit Us</h3>
+        <p>123 Main Street, Suite 4</p>
+        <p>Your City, ST 12345</p>
+        <p><strong>Phone:</strong> (555) 123-4567</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="book">
+    <h2 class="section-title">Book an Appointment</h2>
+    <form id="booking-form">
+      <div>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="John Doe" required />
+      </div>
+
+      <div>
+        <label for="service">Select Service</label>
+        <select id="service" required>
+          <option value="Classic Haircut ($35)">Classic Haircut – $35</option>
+          <option value="Skin Fade ($40)">Skin Fade – $40</option>
+          <option value="Beard Trim & Shape ($25)">Beard Trim &amp; Shape – $25</option>
+          <option value="Hot Towel Shave ($35)">Hot Towel Shave – $35</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date" required />
+      </div>
+
+      <button type="submit" class="btn">Confirm Request</button>
+      <p id="form-message"></p>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 The Classic Blade Barbershop. All rights reserved.</p>
+  </footer>
+
+  <!-- Simple JavaScript for Booking Feedback -->
+  <script>
+    const form = document.getElementById('booking-form');
+    const message = document.getElementById('form-message');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+
+      message.style.display = 'block';
+      message.textContent = `Thanks, ${name}! Your request for a ${service} on ${date} has been received.`;
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
